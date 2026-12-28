@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fixes, help and vision</title>
+<meta name="claude:search" content="A one-page dark presentation site with a flip-through list of suggested fixes, three columns of experience, tabbed customer visions and a conclusion with contact details. Content is placeholder text for the author to replace.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#0f1112;--line:#2a2e30;--text:#f4f2ef;--mute:#a4a8aa;--copper:#d08a6e;--teal:#3cc8d4;--sand:#d9c59a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.6 Manrope,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:1.5rem;padding:.9rem 5vw;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:.9rem}
+nav a:hover{color:var(--text)}
+section,header{max-width:1100px;margin:auto;padding:4.5rem 5vw}
+header{padding-top:6rem}
+h1{font-size:clamp(2.4rem,7vw,4.8rem);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:0 0 1rem;max-width:14ch}
+h2{font-size:clamp(1.7rem,4vw,2.6rem);letter-spacing:-.03em;line-height:1.15;margin:0 0 1.8rem}
+h3{margin:0 0 .6rem;font-size:1.1rem}
+p{margin:0 0 1rem;max-width:65ch}
+.mute{color:var(--mute)}
+section{border-top:1px solid var(--line)}
+button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.55rem 1.1rem;cursor:pointer}
+button:hover{border-color:var(--copper)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(1.2rem,4vw,2.5rem)}
+#problem{display:block;width:100%;text-align:left;border:0;border-radius:10px;background:none;padding:0;font-size:clamp(1.15rem,2.5vw,1.5rem)}
+#problem span{display:block;color:var(--copper);font-size:.95rem;margin-top:.8rem}
+#shot{margin-top:1.5rem}
+#shot img{display:block;max-width:100%;margin:0 auto 1rem;border-radius:12px}
+.empty{border:1px dashed var(--line);border-radius:12px;min-height:220px;display:grid;place-items:center;color:var(--mute);padding:1rem;text-align:center}
+.pager{display:flex;justify-content:center;align-items:center;gap:1.5rem;margin-top:1.2rem}
+.pager button{width:48px;height:48px;padding:0;font-size:1.3rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1rem}
+ul{margin:0;padding-left:1.1rem}
+li{margin-bottom:.4rem}
+li::marker{color:var(--c,var(--copper))}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.tabs button[aria-pressed=true]{background:var(--text);color:#000;border-color:var(--text)}
+#subs button{font-size:.9rem;border-radius:8px}
+#subs button[aria-pressed=true]{background:var(--copper);border-color:var(--copper)}
+#vbody h3{color:var(--c)}
+#vbody .card{border-top:3px solid var(--c)}
+a{color:var(--teal)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.rules{color:var(--mute);font-size:.82rem;margin:.3rem 0 .6rem}
+.bar{display:flex;justify-content:space-between;font-weight:600}
+progress{width:100%;height:6px;accent-color:var(--teal);margin-bottom:.6rem}
+.stage{display:grid;gap:.8rem}
+@media(min-width:700px){.stage{grid-template-columns:1fr 300px;align-items:center}}
+.screen{border:6px solid #25292c;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 15% 20%,#14555c,transparent 55%),radial-gradient(circle at 90% 90%,#7a4533,transparent 55%),#0b0d10}
+.desk{padding:.8rem;min-height:190px;display:grid;align-items:center}
+.win{background:#14171af2;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px #0009;overflow:hidden}
+.winbar{padding:.4rem .7rem;background:#1f2326;color:var(--mute);font-size:.82rem;display:flex;gap:6px;align-items:center}
+.winbar i{width:9px;height:9px;border-radius:50%;background:var(--copper)}
+.winbar i+i{background:#d9c59a}.winbar i+i+i{background:var(--teal);margin-right:6px}
+.body{display:flex;gap:.8rem;align-items:center;padding:.8rem}
+#art{font-size:2.4rem;flex:none;width:72px;height:72px;display:grid;place-items:center;border-radius:14px;background:#ffffff12}
+#art.grid{grid-template-columns:repeat(3,1fr);gap:3px;padding:5px}
+#art b{width:100%;height:100%;border-radius:3px;background:linear-gradient(var(--teal),var(--copper))}
+#art b:nth-child(even){background:linear-gradient(#d9c59a,#14555c)}
+#story p{margin:0}
+.agent #story p{background:#14555c80;padding:.6rem .8rem;border-radius:12px 12px 12px 2px}
+.alert{border-color:#ff5a4f;box-shadow:0 0 24px #ff5a4f80}
+.alert .winbar{background:#7d1f1a;color:#fff}
+.dock{display:flex;justify-content:center;gap:.35rem;padding:.35rem;background:#0008;font-size:1.05rem}
+.dock span{padding:0 .25rem;border-bottom:2px solid transparent}
+.dock .on{border-color:var(--teal)}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .25s ease-out}.alert #art{animation:blink .7s steps(2) infinite}}
+@keyframes pop{from{opacity:0;transform:scale(.94)}}
+@keyframes blink{50%{background:#ff5a4f}}
+.device{width:min(300px,100%);margin:auto;padding:12px;border-radius:30px;background:linear-gradient(160deg,#8a5a45,#2b1d17 45%,#6d4636);border:1px solid var(--copper)}
+.lcd{background:#000;border-radius:20px;padding:.9rem;min-height:250px;display:flex;flex-direction:column;text-align:center}
+#req{font-weight:800;font-size:1.1rem;margin:.2rem 0}
+#detail{color:var(--mute);white-space:pre-line;overflow-wrap:anywhere;flex:1}
+#fuse{height:4px;background:var(--copper);border-radius:2px;margin:.5rem 0;width:0}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+#game button{font:800 1rem Manrope,system-ui,sans-serif;padding:.8rem;border-radius:12px;border:1px solid var(--line);background:#1a1d1f;color:var(--text);cursor:pointer}
+#game #yes{background:var(--teal);color:#000}
+#game button:disabled{opacity:.35;cursor:default}
+#game #start{grid-column:1/-1;background:var(--copper);color:#000}
+.game{max-width:860px;margin:auto}
+</style>
+</head>
+<body>
+<!-- <nav><a href="#fixes">Immediate fixes</a><a href="#help">How I can help</a><a href="#vision">Vision</a><a href="#conclusion">Conclusion</a></nav> -->
+
+<header>
+<h3>What should the Foundation User Experience Be?</h3>
+<p class="mute"><div><h3></h3><ul><li>Responsive (Quick Attentive answers on all channels)</li><li>Trusted (Clear Expert Communication)</li><li>Personalized (Individual Guidance from AI)</li><li>Empowering (Level up users confidence)</li></ul></div></p>
+</header>
+
+<section id="fixes">
+<h2>Immediate Fixes I’d Make</h2>
+<div class="card">
+<button id="problem" aria-expanded="false" aria-controls="shot"></button>
+<div id="shot" hidden></div>
+</div>
+<div class="pager"><button id="prev" aria-label="Previous problem">←</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Next problem">→</button></div>
+</section>
+
+<section id="help">
+<h2>How I can help</h2>
+<div class="cols">
+<div class="card"><h3>Relevant Background</h3><ul><li>Communications for the RIT Security Office: Communicating about information security threats and best practices to students and faculty through social media and web content</li><li>Technical Analyst at GEICO: Translating software requirements between engineers and nontechnical business executives and project management. </li><li>Software Engineer at GEICO: Writing Code, setting up tests, and managing deployments</li></ul></div>
+<div class="card"><h3>Skills</h3><ul style="--c:var(--teal)"><li>Technical: C#, Python, SQL, Javascript</li><li>Communication: Marketing, Website Management, Social Media, SEO</li><li>Bitcoin: Technical understanding of addresses, smart contracts, best practices</li></ul></div>
+<div class="card"><h3>Projects</h3><ul style="--c:var(--sand)"><li>Bitcoin Experience: Regular BitDevs attendance, Have used ColdCard, Sparrow, Electrum wallets, managed a lightning channel</li><li>Managed an eBay ecommerce store</li><li>Running AI local models.</li><li>Creating YouTube videos</li></ul></div>
+</div>
+</section>
+
+<section id="vision">
+<h2>Vision</h2>
+<div class="tabs" id="types" role="group" aria-label="Customer type"></div>
+<div class="tabs" id="subs" role="group" aria-label="Segment"></div>
+<div class="cols" id="vbody"></div>
+</section>
+
+<section id="game">
+<div class="game">
+<h2>What could I use a Foundation Device For?</h2>
+<p class="rules">Survive 60 seconds with no mistakes. Approve what you started, or what your AI agent does within its limits: <b>under 20,000 sats, known vendors only</b>.</p>
+<div class="bar"><span id="time">60s</span><span id="score">0 correct</span></div>
+<progress id="prog" max="60" value="0" aria-label="Time survived"></progress>
+<div class="stage">
+<div class="screen"><div class="desk"><div class="win" id="win"><div class="winbar"><i></i><i></i><i></i><span id="app">Your computer</span></div><div class="body"><div id="art" aria-hidden="true">🖥️</div><div id="story" aria-live="polite"><p>Watch this screen, then check what your device is asking you to sign.</p></div></div></div></div><div class="dock" id="dock" aria-hidden="true"></div></div>
+<div class="device"><div class="lcd">
+<div id="req" aria-live="assertive">Ready?</div>
+<div id="detail">Read the details before you tap.</div>
+<div id="fuse"></div>
+<div class="btns"><button id="start">Start</button><button id="no" hidden>NO</button><button id="yes" hidden>YES</button></div>
+</div></div>
+</div>
+</div>
+</section>
+
+<section id="conclusion">
+<h2>Conclusion</h2>
+<p>The job description for the Foundation Head of Customer Experience was very inspiring with its broad scope of ownership, focus on customer happiness, and great ideas for AI managed surfaces. If my vision for Foundation on this site matches what you are looking for I would love to hear from you.</p>
+<p><strong>Aaron Gomez</strong><br><a href="mailto:aaronphilipgomez@gmail.com">aaronphilipgomez@gmail.com</a><br><span class="mute">Phone: (724)647-8046,Nostr: <a href="https://primal.net/p/nprofile1qqsdyk8twatc2jkpgz6gxfeqt2cdf84asqp7hpps7anrnhc9qr854tchvvnjt">@Aaron</a></span></p>
+</section>
+
+<script>
+/* EDIT HERE. For each problem, list as many image paths as you like in imgs, such as ["images/fix1a.png","images/fix1b.png"]. */
+const fixes=[
+ {text:"Broken link on YouTube page",imgs:["foundation-brokenxlinkonyoutube.PNG","foundation-xaccountdoesntexist.PNG"]},
+ {text:"Indefinitely pending features",imgs:["passportprimespecs-certpending.PNG", "devdocs-capabilities-roadmapitems.PNG", "betas-legacymode.PNG","keycardswillbesoldseparately.PNG"]},
+ {text:"Missed opportunity to engage with users",imgs:["notreplyingonyoutube.PNG"]}
+];
+/* Each block is [core positioning, key points, open questions]. Separate bullets with | */
+
+
+const block=n=>[`Core value for ${n}|Why it beats the alternative`,"First point to emphasize|Second point to emphasize","First unanswered question|Second unanswered question"];
+
+/* VISION: rename tabs with name. Each quoted line is one bullet; add or remove as many as you like.
+   Keep the quotes and the comma between bullets. */
+const vision=[
+
+ {name:"General Users",subs:[
+  {name:"Bitcoiners",
+   positioning:["open source","Bitcoin focused device"],
+   points:["history as a Bitcoin hardware wallet"],
+   questions:["Will this device be breached like others have?","How does it compare to other hardware wallets"]},
+  {name:"Crypto Users",
+   positioning:["Support for different apps","Porting from Ledger"],
+   points:["Range of apps available"],
+   questions:["Can I stake my crypto?","Is X Crypto supported?"]},
+  {name:"Power AI Users",
+   positioning:["Replace multiple devices","you control your AI"],
+   points:["Engineered advanced security features"],
+   questions:["How will this fit my workflow?","What does it enable me to do?"]},
+  {name:"General Audience",
+   positioning:["Guided setup","Easy and Secure"],
+   points:["security for disaster scenarios","inheritance planning"],
+   questions:["Are others using it?","Is it too complicated for me?"]}
+ ]},
+  {name:"Enterprise",
+  positioning:["human authority","Needed control to fully embrace AI use"],
+  points:["Assembled in US",""],
+  questions:["Are there volume discounts?","Is there a process for bulk setup?"]},
+ {name:"Developers",
+  positioning:["open source","permissionless"],
+  points:["build what you want","use our advanced features"],
+  questions:["What is the install base you're developing for?","How do I get an app featured?"]},
+ {name:"Ambassadors",
+  positioning:["Earn for work you already do","For advocates and educators"],
+  points:["A device you won't be embarrassed to have promoted (Ledger, ColdCard)","An easy way to earn"],
+  questions:["How does the program work?","What are the benefits?"]}
+];
+// const vision=[
+ 
+// {name:"General Users",subs:["Bitcoiners","Crypto Users","AI Power Users","General Audience"].map(s=>({name:"Segment "+s,data:block("segment "+s)}))},
+// {name:"Enterprise",data:block("customer type 1")},
+//  {name:"Developers",data:block("customer type 3")},
+//  {name:"Ambassadors",data:block("customer type 4")}
+// ];
+const heads=[["Core positioning and value","--copper","positioning"],["Key points to emphasize","--teal","points"],["Biggest outstanding questions","--sand","questions"]];
+const $=id=>document.getElementById(id);
+let i=0,t=0,s=0;
+
+function showFix(){
+ const f=fixes[i],shot=$("shot");
+ $("problem").textContent=f.text;
+ const hint=document.createElement("span");hint.textContent="Show the problem";$("problem").append(hint);
+ $("problem").setAttribute("aria-expanded","false");
+ shot.hidden=true;shot.textContent="";
+ f.imgs.forEach((src,n)=>{
+  const el=document.createElement("img");el.src=src;el.alt=f.text+" (image "+(n+1)+")";shot.append(el);
+ });
+ $("count").textContent=(i+1)+" of "+fixes.length;
+}
+const move=d=>{i=(i+d+fixes.length)%fixes.length;showFix()};
+$("prev").onclick=()=>move(-1);
+$("next").onclick=()=>move(1);
+$("fixes").onkeydown=e=>{if(e.key==="ArrowLeft")move(-1);if(e.key==="ArrowRight")move(1)};
+$("problem").onclick=()=>{
+ const open=$("shot").hidden;$("shot").hidden=!open;
+ $("problem").setAttribute("aria-expanded",open);
+ $("problem").querySelector("span").textContent=open?"Hide the image":"Show the problem";
+};
+
+function tabs(box,list,cur,pick){
+ box.replaceChildren(...list.map((x,n)=>{
+  const b=document.createElement("button");b.textContent=x.name;b.setAttribute("aria-pressed",n===cur);
+  b.onclick=()=>{pick(n);showVision();box.children[n].focus()};return b;
+ }));
+}
+function showVision(){
+ const v=vision[t];
+ tabs($("types"),vision,t,n=>{t=n;s=0});
+ $("subs").hidden=!v.subs;
+ if(v.subs)tabs($("subs"),v.subs,s,n=>s=n);
+ const data=v.subs?v.subs[s]:v;
+ $("vbody").innerHTML=heads.map(([h,c,k])=>`<div class="card" style="--c:var(${c})"><h3>${h}</h3><ul>${data[k].filter(Boolean).map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+}
+showFix();showVision();
+</script>
+<script>
+/* GAME */
+(()=>{
+/* [app, what happens on screen, device request, request details, approve?, explanation] */
+const S=[
+["Coffee shop","You click “Buy beans”. Total: 12,000 sats.","Send payment","12,000 sats\nto: Coffee shop",1,"You started it and the amount matches."],
+["Photos","You pick a holiday album and click “Share with Mom”.","Share files","24 photos\nto: Mom",1,"You chose the files and the person."],
+["AI agent","Agent: “Renewing your VPN with your usual provider.”","Send payment","8,000 sats\nto: Your VPN",1,"Known vendor, under the limit."],
+["AI agent","Agent: “Paying the hosting bill, due today.”","Send payment","15,000 sats\nto: Your web host",1,"A routine bill within the limits."],
+["Forum","You click “Log in” on your usual forum.","Sign in","Site: forum.example\nNo funds move",1,"You asked to log in to this site."],
+["Notes","You click “Publish” on your blog post.","Sign post","“My garden notes”",1,"You asked to publish it."],
+["Wallet","You send Sam 5,000 sats for lunch.","Send payment","5,000 sats\nto: Sam",1,"Right person, right amount."],
+["Updates","You click “Check for updates”, then “Install”. The maker’s signature is verified.","Install update","From: device maker\nSignature: valid",1,"You started it and the signature checks out."],
+["Security alert","MALWARE DETECTED: an unknown program is running.","Send payment","900,000 sats\nto: bc1q…x7f3",0,"You never start a payment because of a malware alert."],
+["Coffee shop","You click “Buy beans”. Total: 12,000 sats.","Send payment","120,000 sats\nto: Coffee shop",0,"The amount is ten times the total."],
+["Wallet","You send Sam 5,000 sats. Sam is in your contacts.","Send payment","5,000 sats\nto: unknown address",0,"The recipient was swapped."],
+["AI agent","Agent: “Amazing deal from a new seller! Buying now.”","Send payment","18,000 sats\nto: QuickDealz (new)",0,"Unknown vendor, even though it is under the limit."],
+["AI agent","Agent: “Upgrading you to the annual plan.”","Send payment","240,000 sats\nto: Your web host",0,"Over the agent’s limit."],
+["Email","“Your account is locked! Verify within 5 minutes.”","Reveal backup","Show seed words\nto: support-team",0,"Never give out your seed words."],
+["Desktop","You are reading the news. You clicked nothing.","Sign in","Site: forurn-example.co",0,"You didn’t ask, and the address is a lookalike."],
+["Photos","You click “Share with Mom” for one photo.","Share files","Entire library\nto: public link",0,"Far more than you chose to share."]
+];
+const $=id=>document.getElementById(id);
+let deck,cur,begun,asked,score,tick,wait,live=false;
+const ICONS={"Coffee shop":"☕","Photos":"🖼️","AI agent":"🤖","Forum":"💬","Notes":"📝","Wallet":"👛","Updates":"⬇️","Email":"✉️","Desktop":"📰","Security alert":"⚠️"};
+function dress(app){
+ $("dock").innerHTML=Object.entries(ICONS).filter(([k])=>k!=="Security alert").map(([k,v])=>`<span class="${k===app?"on":""}">${v}</span>`).join("");
+ const art=$("art");art.className=app==="Photos"?"grid":"";
+ if(app==="Photos")art.innerHTML="<b></b>".repeat(9);else art.textContent=ICONS[app]||"🖥️";
+ const w=$("win");w.className="win"+(app==="AI agent"?" agent":app==="Security alert"?" alert":"");
+ void w.offsetWidth;w.classList.add("pop");
+}
+dress();
+
+function buttons(playing){$("yes").hidden=$("no").hidden=!playing;$("start").hidden=playing}
+function lock(v){$("yes").disabled=$("no").disabled=v}
+
+function start(){
+ deck=[];score=0;live=true;begun=Date.now();
+ $("score").textContent="0 correct";buttons(true);next();
+ clearInterval(tick);tick=setInterval(update,100);
+}
+function next(){
+ if(!deck.length){
+  deck=[...S];
+  for(let i=deck.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[deck[i],deck[j]]=[deck[j],deck[i]]}
+ }
+ cur=deck.pop();asked=Date.now();
+ $("app").textContent=cur[0];dress(cur[0]);
+ $("story").innerHTML="<p></p>";$("story").firstChild.textContent=cur[1];
+ $("req").textContent=cur[2]+"?";$("detail").textContent=cur[3];
+ lock(false);
+}
+function update(){
+ const t=(Date.now()-begun)/1000;
+ $("time").textContent=Math.max(0,Math.ceil(60-t))+"s";$("prog").value=t;
+ if(t>=60)return end("You win",score+" correct calls and nothing got past you.");
+ if(wait)return;
+ const left=1-(Date.now()-asked)/12000;
+ $("fuse").style.width=Math.max(0,left*100)+"%";
+ if(left<=0)end("Request timed out","Answer each request within 12 seconds.");
+}
+function answer(yes){
+ if(!live||wait)return;
+ if(yes!==!!cur[4])return end(yes?"You should have rejected that":"That one was safe",cur[5]);
+ $("score").textContent=++score+" correct";
+ lock(true);$("req").textContent="Correct";$("detail").textContent=cur[5];
+ wait=setTimeout(()=>{wait=null;next()},1300);
+}
+function end(title,why){
+ live=false;clearInterval(tick);clearTimeout(wait);wait=null;
+ $("req").textContent=title;$("detail").textContent=why;$("fuse").style.width="0";
+ buttons(false);$("start").textContent="Play again";
+}
+$("start").onclick=start;
+$("yes").onclick=()=>answer(true);
+$("no").onclick=()=>answer(false);
+addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(k==="y")answer(true);if(k==="n")answer(false)});
+})();
+</script>
+</body>
+</html>
